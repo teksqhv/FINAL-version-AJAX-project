@@ -1,0 +1,49 @@
+@page
+@model aspnetWebApp.Pages.Account.ProfileModel
+
+<div class="auth-container">
+    <h1>Мой профиль</h1>
+
+    <form method="post" class="auth-form">
+        <div>
+            <label asp-for="Input.FullName">Имя и фамилия</label>
+            <input asp-for="Input.FullName" type="text" placeholder="Введите имя">
+            <span asp-validation-for="Input.FullName"></span>
+        </div>
+
+        <div>
+            <label asp-for="Input.Email">Email</label>
+            <input asp-for="Input.Email" type="email" required>
+            <span asp-validation-for="Input.Email"></span>
+        </div>
+
+        <div>
+            <label asp-for="Input.PhoneNumber">Номер телефона</label>
+            <input asp-for="Input.PhoneNumber" type="tel" placeholder="+7">
+            <span asp-validation-for="Input.PhoneNumber"></span>
+        </div>
+
+        <div>
+            <label asp-for="Input.BirthDate">Дата рождения</label>
+            <input asp-for="Input.BirthDate" type="date" required>
+            <span asp-validation-for="Input.BirthDate"></span>
+        </div>
+
+        <div>
+            <label asp-for="Input.Bio">Описание о себе</label>
+            <textarea asp-for="Input.Bio" rows="4" placeholder="Расскажи о себе..."></textarea>
+            <span asp-validation-for="Input.Bio"></span>
+        </div>
+
+        <button type="submit">Сохранить изменения</button>
+    </form>
+
+    @if (!string.IsNullOrEmpty(Model.Message))
+    {
+        <div class="result">
+            @Model.Message
+        </div>
+    }
+
+    <div asp-validation-summary="All"></div>
+</div>
